@@ -14,15 +14,14 @@ The primary analytical unit is one constituent in one fiscal year. The source fi
 
 Feature Engineering Plan Summary: Donor Prediction ($1,200 Threshold)
 
-
-1. Modeling Grain & Target Definition
+**1. Modeling Grain & Target Definition**
 
 • Modeling Unit: One row per constituent per observation fiscal year: (constituent_id, observation_fiscal_year).
 • Target Variable (target_next_fy_1200): Binary indicator (1 if total recognition-credit giving in fiscal year Y+1 ≥ $1,200, 0 otherwise).
 • Recognition vs. Revenue Rule: Recognition-credit giving combines positive direct payments (where the constituent is the payer) and deduplicated positive soft credits. Revenue features strictly use direct payments only.
 • Point-in-Time Cutoff: All features are engineered strictly using historical activity available on or before fiscal year Y (≤ Y).
 
-2. Lookback Windows
+**2. Lookback Windows**
 
 Features are aggregated across four temporal horizons to capture different behavioral signals:
 • Prior Fiscal Year (1y): Recent giving and recency.
@@ -30,7 +29,7 @@ Features are aggregated across four temporal horizons to capture different behav
 • Trailing 3 Fiscal Years (3y): Giving stability and repeat behavior.
 • All Prior Years (Lifetime): Historical tenure and first/last gift activity.
 
-3. Core Feature Families
+**3. Core Feature Families**
 
 • Direct Payment Behavior (unite_payments.csv, team_approach_legacy_payments.csv):
 	• Volume & Frequency: Annual/multi-year direct amounts (direct_amount_1y, 3y), payment counts, and active giving years.
@@ -45,7 +44,7 @@ Features are aggregated across four temporal horizons to capture different behav
 • Cultivation & Portfolio Context (cultivation.csv, officer_portfolios.csv):
 	• Pre-treatment program context including portfolio capacity, years_since_rollout, portfolio utilization, and selection/program-adoption interactions (quarantining post-selection fields like contacted and holdout during propensity modeling).
 
-4. Data Hygiene, Leakage Controls & Preprocessing
+**4. Data Hygiene, Leakage Controls & Preprocessing** 
 
 • Strict Leakage Prevention: Exclude all Y+1 transactions/outcomes, raw IDs (payment_id, officer_id, raw Constituent ID), SYN-ORPHAN hard-credit placeholders, and current-snapshot fields applied retroactively to past years.
 • Missingness & Transformations: Retain explicit missingness flags for unavailable values (reserving 0 only for confirmed absence within an active window). Evaluate log-transformations or winsorization on skewed dollar features, and fit all categorical encoders and numeric scalers strictly on training folds.
