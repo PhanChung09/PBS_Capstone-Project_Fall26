@@ -52,13 +52,10 @@ Features are aggregated across four temporal horizons to capture different behav
 ## 5. PBS Utah Donor Prediction Findings
 
 ### a. Business Context & Target Definition
-
-• Objective: Offset an estimated $230,000 annual revenue loss (stemming from the January 2026 termination of federal CPB funding) by identifying mid-tier donor prospects.
 • Modeling Unit & Target: One constituent per fiscal year (constituent_id, observation_fiscal_year). The target (target_next_fy_1200) flags whether a donor's next-year total recognition giving falls into the mid-tier band of $1,200 to <$25,000.
 • Severe Class Imbalance: Across 161,432 eligible constituent-year observations (FY2021–FY2025), only 480 donor-years (~0.30%) crossed into the target band in the following year.
 
 ### b. Data Inventory, Quality & Join Audit
-
 • Dataset Scale & Coverage: Seven source tables covering 196,167 constituents, 1.72M Unite payments (FY2021–FY2026), 1.20M legacy gifts (1983–2020), 4,145 soft credits, 29,249 campaign codes, 4,000 cultivation assignments (FY2022–FY2025), and 8 officer portfolios.
 • Key Data Hygiene Findings:
 	• Soft-Credit Duplicates: Identified 79 exact duplicate rows (all tied to SYN-ORPHAN), which are deduplicated and excluded from constituent-level aggregations.
@@ -74,12 +71,10 @@ Features are aggregated across four temporal horizons to capture different behav
 • Cultivation Distribution: Each of the 8 portfolios received 125 assignments per year (75% contacted, 25% holdout), with program adoption rolling out sequentially across portfolios from FY2023 to FY2025.
 
 ### d.Leakage Controls & Validation Design
-
 • Strict Leakage Prevention: Quarantined current constituent snapshot fields (age, sustainer status, major-donor class), post-treatment cultivation flags (selected, contacted, holdout, program_adopted), raw IDs, and unpivoted household columns (constituent_id_1..7).
 • Chronological & Household-Grouped Split: Trained on FY2021–FY2024 (128,458 rows; 53,996 donors) using 5-fold stratified group cross-validation that keeps spouses (Spouse Constituent ID) in the same fold, and held out FY2025 (32,974 rows; 119 positives) to evaluate FY2026 outcomes.
 
 ### e. Baseline Model Comparison & FY2025 Holdout Results
-
 • 5-Fold CV Model Comparison:
 	• Logistic Regression (Selected Best Model): Mean ROC AUC = 0.9543, Mean Average Precision = 0.3675, Brier Score = 0.0389.
 	• Gradient Boosting: Mean ROC AUC = 0.9520, Mean Average Precision = 0.3652, Brier Score = 0.0022 (best probability calibration).
