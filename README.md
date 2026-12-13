@@ -76,11 +76,17 @@ Features are aggregated across four temporal horizons to capture different behav
 
 ### e. Baseline Model Comparison & FY2025 Holdout Results
 • 5-Fold CV Model Comparison:
+
 	• Logistic Regression (Selected Best Model): Mean ROC AUC = 0.9543, Mean Average Precision = 0.3675, Brier Score = 0.0389.
+	
 	• Gradient Boosting: Mean ROC AUC = 0.9520, Mean Average Precision = 0.3652, Brier Score = 0.0022 (best probability calibration).
+	
 	• Random Forest: Mean ROC AUC = 0.9327, Mean Average Precision = 0.2815, Brier Score = 0.0129.
+	
 • FY2025 Holdout Performance (Logistic Regression):
+
 	• Achieved 0.9490 ROC AUC and 0.3703 Average Precision.
+	
 	• At a 0.50 probability cutoff, the model captures 91.6% of true mid-tier prospects (Recall) with 3.5% Precision (flagging 3,119 donors out of 32,974), demonstrating strong ranking ability alongside a clear need for threshold tuning and probability calibration before outreach deployment.
 
 
