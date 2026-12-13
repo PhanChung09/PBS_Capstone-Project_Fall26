@@ -88,5 +88,5 @@ Features are aggregated across four temporal horizons to capture different behav
 	• Achieved 0.9490 ROC AUC and 0.3703 Average Precision.
 	
 	• At a 0.50 probability cutoff, the model captures 91.6% of true mid-tier prospects (Recall) with 3.5% Precision (flagging 3,119 donors out of 32,974), demonstrating strong ranking ability alongside a clear need for threshold tuning and probability calibration before outreach deployment.
-**[PBS Donor Prediction](https://github.com/PhanChung09/PBS_Capstone-Project_Fall26/blob/main/Modelingupdated_PhanC.ipynb)**
+**[PBS Donor Prediction notebook](https://github.com/PhanChung09/PBS_Capstone-Project_Fall26/blob/main/Modelingupdated_PhanC.ipynb)**
 
